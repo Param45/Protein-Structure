@@ -1,0 +1,1882 @@
+{
+  "pdb_id": "7RFW",
+  "schema_version": "1.0.0",
+  "residue_metadata": [
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 1,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 2,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 3,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 4,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 5,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 6,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 7,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 8,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 9,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 10,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 11,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 12,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 13,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 14,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 15,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 16,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 17,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 18,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 19,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 20,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 21,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 22,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 23,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 24,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 25,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 26,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 27,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 28,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 29,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 30,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "TRP",
+      "resseq": 31,
+      "vocab_idx": 17
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 32,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 33,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 34,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 35,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 36,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 37,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 38,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 39,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 40,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 41,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 42,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 43,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 44,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 45,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 46,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 47,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 48,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 49,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 50,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 51,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 52,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 53,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 54,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 55,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 56,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 57,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 58,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 59,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 60,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 61,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 62,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 63,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 64,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 65,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 66,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 67,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 68,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 69,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 70,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 71,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 72,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 73,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 74,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 75,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 76,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 77,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 78,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 79,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 80,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 81,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 82,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 83,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 84,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 85,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 86,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 87,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 88,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 89,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 90,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 91,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 92,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 93,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 94,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 95,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 96,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 97,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 98,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 99,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 100,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 101,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 102,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 103,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 104,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 105,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 106,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 107,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 108,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 109,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 110,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 111,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 112,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 113,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 114,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 115,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 116,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 117,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 118,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 119,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 120,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 121,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 122,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 123,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 124,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 125,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 126,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 127,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 128,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 129,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 130,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 131,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 132,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 133,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 134,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 135,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 136,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 137,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 138,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 139,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 140,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 141,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 142,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 143,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 144,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 145,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 146,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 147,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 148,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 149,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 150,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 151,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 152,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 153,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 154,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 155,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 156,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 157,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 158,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 159,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 160,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 161,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 162,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 163,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 164,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 165,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 166,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 167,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 168,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 169,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 170,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 171,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 172,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 173,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 174,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 175,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 176,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 177,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 178,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 179,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 180,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 181,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 182,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 183,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 184,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 185,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 186,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 187,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 188,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 189,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 190,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 191,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 192,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 193,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 194,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 195,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 196,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 197,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 198,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 199,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 200,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 201,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 202,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 203,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 204,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 205,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 206,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "TRP",
+      "resseq": 207,
+      "vocab_idx": 17
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 208,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 209,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 210,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 211,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 212,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 213,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 214,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 215,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 216,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 217,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "TRP",
+      "resseq": 218,
+      "vocab_idx": 17
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 219,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 220,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 221,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 222,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 223,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 224,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 225,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 226,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 227,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 228,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 229,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 230,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 231,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 232,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 233,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 234,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 235,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 236,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 237,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 238,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "TYR",
+      "resseq": 239,
+      "vocab_idx": 18
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 240,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 241,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 242,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 243,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 244,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 245,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "HIS",
+      "resseq": 246,
+      "vocab_idx": 8
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 247,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 248,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 249,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 250,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 251,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 252,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 253,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 254,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 255,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 256,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 257,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 258,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 259,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 260,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 261,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 262,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 263,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 264,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 265,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 266,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 267,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 268,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LYS",
+      "resseq": 269,
+      "vocab_idx": 11
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 270,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 271,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 272,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 273,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 274,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 275,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "MET",
+      "resseq": 276,
+      "vocab_idx": 12
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASN",
+      "resseq": 277,
+      "vocab_idx": 2
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 278,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 279,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 280,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "ILE",
+      "resseq": 281,
+      "vocab_idx": 9
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 282,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 283,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 284,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "ALA",
+      "resseq": 285,
+      "vocab_idx": 0
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 286,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "LEU",
+      "resseq": 287,
+      "vocab_idx": 10
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 288,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 289,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLU",
+      "resseq": 290,
+      "vocab_idx": 6
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 291,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 292,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "PRO",
+      "resseq": 293,
+      "vocab_idx": 14
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 294,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "ASP",
+      "resseq": 295,
+      "vocab_idx": 3
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 296,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 297,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "ARG",
+      "resseq": 298,
+      "vocab_idx": 1
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 299,
+      "vocab_idx": 5
+    },
+    {
+      "chain_id": "A",
+      "resname": "CYS",
+      "resseq": 300,
+      "vocab_idx": 4
+    },
+    {
+      "chain_id": "A",
+      "resname": "SER",
+      "resseq": 301,
+      "vocab_idx": 15
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLY",
+      "resseq": 302,
+      "vocab_idx": 7
+    },
+    {
+      "chain_id": "A",
+      "resname": "VAL",
+      "resseq": 303,
+      "vocab_idx": 19
+    },
+    {
+      "chain_id": "A",
+      "resname": "THR",
+      "resseq": 304,
+      "vocab_idx": 16
+    },
+    {
+      "chain_id": "A",
+      "resname": "PHE",
+      "resseq": 305,
+      "vocab_idx": 13
+    },
+    {
+      "chain_id": "A",
+      "resname": "GLN",
+      "resseq": 306,
+      "vocab_idx": 5
+    }
+  ],
+  "encoding_stats": {
+    "n_residues": 306,
+    "n_edges": 3350,
+    "n_sse_nodes": 65,
+    "edge_type_counts": {
+      "0": 610,
+      "1": 2310,
+      "2": 372,
+      "3": 58
+    },
+    "has_all_frames": true,
+    "mean_node_feature": [
+      0.47924843430519104,
+      -0.005173202604055405,
+      -0.013071895577013493,
+      0.12418300658464432,
+      0.5,
+      0.6420300602912903,
+      -0.7258554100990295,
+      -0.010535008274018764,
+      0.16471195220947266,
+      -0.02129383385181427,
+      0.016788696870207787,
+      -0.9946909546852112,
+      0.46405228972435,
+      0.26143792271614075,
+      0.27450981736183167,
+      0.05841769278049469,
+      -1.1843014391388351e-07,
+      -2.3592531306348974e-06,
+      -9.474411513110681e-07,
+      -0.028157474473118782,
+      -0.024100976064801216,
+      0.009278775192797184,
+      -0.02688254602253437,
+      -0.020449360832571983,
+      0.0003981413028668612
+    ],
+    "encoded_at": "2026-06-05T08:57:59.143698Z"
+  }
+}

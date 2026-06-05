@@ -1,0 +1,10 @@
+Validation Report for 7RFW
+  CA RMSE:           0.000000 A  (PASS)
+  Sequence Recovery: 1.0000  (PASS)
+  Edge Recovery:     {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0}  (PASS)
+  Torsion MAE:       phi=0.0000 psi=0.0000 omega=0.0000  (PASS)
+  SS Recovery:       1.0000  (PASS)
+  Distance MAE:      0.000001 A  (PASS)
+  Frame Rot Error:   0.000000  (PASS)
+  Global Feature MSE:0.00e+00  (PASS)
+  Overall:           ALL PASSED
