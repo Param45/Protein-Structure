@@ -1,6 +1,4 @@
-# SE(3)-Invariant Hierarchical Protein Graph Pipeline
-
-This is the submission-ready, cleaned version of the protein feature engineering, encoding, and decoding pipeline. Unused code sections have been removed, and lengthy docstrings have been simplified for cleaner reading.
+# Protein Structure Feature Engineering Pipeline
 
 ## Overview
 
@@ -8,7 +6,7 @@ This pipeline implements a feature extraction, encoding, and decoding system for
 
 The key design choices are inspired by AlphaFold2, RFdiffusion, and ProteinMPNN:
 - **Backbone local coordinate frames** (Gram-Schmidt orthogonalization on N, CA, C atoms)
-- **6D continuous rotation representation** (Zhou et al. 2019)
+- **6D continuous rotation representation**
 - **Multi-typed biochemical edge construction** (sequential, spatial, H-bond, hydrophobic)
 - **Hierarchical graph levels** (residue → secondary structure element → global)
 
