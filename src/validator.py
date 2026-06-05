@@ -17,29 +17,22 @@ from src.decoder import DecodedProtein
 
 logger = logging.getLogger(__name__)
 
-# Tolerances
-TOL_CA_RMSE = 0.01         # Angstroms
-TOL_SEQ_RECOVERY = 1.0     # exact
-TOL_EDGE_RECOVERY = 1.0    # exact
-TOL_TORSION_MAE = 1.0      # degrees
-TOL_SS_RECOVERY = 1.0      # exact
-TOL_DIST_MAE = 0.01        # Angstroms
-TOL_FRAME_ERROR = 0.01     # Frobenius
-TOL_GLOBAL_MSE = 1e-6      # near-exact
-
-
-# ---------------------------------------------------------------------------
-# Data class
-# ---------------------------------------------------------------------------
+TOL_CA_RMSE = 0.01         
+TOL_SEQ_RECOVERY = 1.0     
+TOL_EDGE_RECOVERY = 1.0    
+TOL_TORSION_MAE = 1.0      
+TOL_SS_RECOVERY = 1.0      
+TOL_DIST_MAE = 0.01        
+TOL_FRAME_ERROR = 0.01     
+TOL_GLOBAL_MSE = 1e-6      
 
 @dataclass
 class ValidationReport:
-    """Results of encode-decode validation."""
     pdb_id: str
     ca_rmse: float
     sequence_recovery: float
     edge_recovery_by_type: Dict[int, float]
-    torsion_mae: Dict[str, float]          # keys: 'phi', 'psi', 'omega'
+    torsion_mae: Dict[str, float]        
     ss_recovery: float
     distance_mae: float
     frame_rotation_error: float
@@ -47,43 +40,27 @@ class ValidationReport:
     all_passed: bool
     summary: str
 
-
-# ---------------------------------------------------------------------------
-# Validation
-# ---------------------------------------------------------------------------
-
 def validate(
     original_features: ProteinFeatures,
     original_graph: ProteinGraph,
     encoded: EncodedProtein,
     decoded: DecodedProtein
 ) -> ValidationReport:
-    """Validate the encode-decode round-trip consistency."""
     N = original_features.n_residues
 
-    # -------------------------------------------------------------------
-    # Metric 1: CA Coordinate RMSE
-    # -------------------------------------------------------------------
     ca_orig = original_features.ca_coords_matrix.astype(np.float64)
     ca_decoded = decoded.ca_coords.astype(np.float64)
     ca_rmse = float(np.sqrt(np.mean(np.sum((ca_orig - ca_decoded) ** 2, axis=1))))
 
-    # -------------------------------------------------------------------
-    # Metric 2: Sequence Recovery Rate
-    # -------------------------------------------------------------------
     orig_vocab = np.array([r.vocab_idx for r in original_features.residues], dtype=np.int32)
     decoded_vocab = decoded.vocab_indices
     sequence_recovery = float(np.sum(orig_vocab == decoded_vocab)) / N
 
-    # -------------------------------------------------------------------
-    # Metric 3: Edge Recovery Rate (per type)
-    # -------------------------------------------------------------------
     edge_recovery_by_type = {}
     orig_edge_features = original_graph.edge_features
     decoded_edge_features = decoded.edge_features
 
     for t in range(4):
-        # Count original edges of this type
         orig_types = (orig_edge_features[:, 0] * 3.0).astype(np.int32)
         decoded_types = (decoded_edge_features[:, 0] * 3.0).astype(np.int32)
 
@@ -91,9 +68,8 @@ def validate(
         decoded_count = int(np.sum(decoded_types == t))
 
         if orig_count == 0:
-            edge_recovery_by_type[t] = 1.0  # no edges to recover
+            edge_recovery_by_type[t] = 1.0  
         else:
-            # Build edge sets for comparison
             orig_mask = orig_types == t
             decoded_mask = decoded_types == t
 
@@ -112,15 +88,11 @@ def validate(
             intersection = len(orig_edges & decoded_edges)
             edge_recovery_by_type[t] = intersection / len(orig_edges) if orig_edges else 1.0
 
-    # -------------------------------------------------------------------
-    # Metric 4: Torsion Angle Recovery
-    # -------------------------------------------------------------------
     torsion_errors = {'phi': [], 'psi': [], 'omega': []}
 
     for i in range(N):
         res = original_features.residues[i]
 
-        # Recover from decoded node features
         phi_sin = float(decoded.node_features[i, 6])
         phi_cos = float(decoded.node_features[i, 7])
         psi_sin = float(decoded.node_features[i, 8])
@@ -128,7 +100,6 @@ def validate(
         omega_sin = float(decoded.node_features[i, 10])
         omega_cos = float(decoded.node_features[i, 11])
 
-        # Original sin/cos
         orig_phi_sin = float(original_graph.node_features[i, 6])
         orig_phi_cos = float(original_graph.node_features[i, 7])
         orig_psi_sin = float(original_graph.node_features[i, 8])
@@ -136,14 +107,12 @@ def validate(
         orig_omega_sin = float(original_graph.node_features[i, 10])
         orig_omega_cos = float(original_graph.node_features[i, 11])
 
-        # Compute angular error from sin/cos pairs
         for name, o_sin, o_cos, d_sin, d_cos in [
             ('phi', orig_phi_sin, orig_phi_cos, phi_sin, phi_cos),
             ('psi', orig_psi_sin, orig_psi_cos, psi_sin, psi_cos),
             ('omega', orig_omega_sin, orig_omega_cos, omega_sin, omega_cos),
         ]:
             if abs(o_sin) < 1e-7 and abs(o_cos) < 1e-7:
-                # NaN angle — decoded should also be (0,0)
                 if abs(d_sin) < 1e-7 and abs(d_cos) < 1e-7:
                     torsion_errors[name].append(0.0)
                 else:
@@ -161,12 +130,8 @@ def validate(
         for k, v in torsion_errors.items()
     }
 
-    # -------------------------------------------------------------------
-    # Metric 5: Secondary Structure Recovery
-    # -------------------------------------------------------------------
     ss_correct = 0
     for i in range(N):
-        # Original SS from one-hot in graph node features
         orig_ss_h = float(original_graph.node_features[i, 12])
         orig_ss_e = float(original_graph.node_features[i, 13])
         orig_ss_c = float(original_graph.node_features[i, 14])
@@ -175,7 +140,6 @@ def validate(
         dec_ss_e = float(decoded.node_features[i, 13])
         dec_ss_c = float(decoded.node_features[i, 14])
 
-        # Compare one-hot vectors directly
         if (abs(orig_ss_h - dec_ss_h) < 1e-3 and
             abs(orig_ss_e - dec_ss_e) < 1e-3 and
             abs(orig_ss_c - dec_ss_c) < 1e-3):
@@ -183,18 +147,11 @@ def validate(
 
     ss_recovery = ss_correct / N if N > 0 else 1.0
 
-    # -------------------------------------------------------------------
-    # Metric 6: Pairwise Distance Matrix MAE
-    # -------------------------------------------------------------------
-    # Original pairwise distances from original CA coords
     diff_orig = ca_orig[:, np.newaxis, :] - ca_orig[np.newaxis, :, :]
     dist_orig = np.sqrt(np.sum(diff_orig ** 2, axis=2))
     dist_decoded = decoded.pairwise_distances.astype(np.float64)
     distance_mae = float(np.mean(np.abs(dist_orig - dist_decoded)))
 
-    # -------------------------------------------------------------------
-    # Metric 7: Frame Rotation Matrix Frobenius Error
-    # -------------------------------------------------------------------
     frame_errors = []
     for i in range(N):
         res = original_features.residues[i]
@@ -206,21 +163,13 @@ def validate(
                 frob = float(np.linalg.norm(R_orig - R_decoded, 'fro'))
                 frame_errors.append(frob)
             else:
-                frame_errors.append(3.0)  # worst case ~sqrt(18)
-        # If original frame is None, no error to measure
-
+                frame_errors.append(3.0)
     frame_rotation_error = float(np.mean(frame_errors)) if frame_errors else 0.0
 
-    # -------------------------------------------------------------------
-    # Metric 8: Global Feature Recovery MSE
-    # -------------------------------------------------------------------
     global_orig = original_graph.global_features.astype(np.float64)
     global_decoded = decoded.global_features.astype(np.float64)
     global_feature_mse = float(np.mean((global_orig - global_decoded) ** 2))
 
-    # -------------------------------------------------------------------
-    # Overall pass/fail
-    # -------------------------------------------------------------------
     all_passed = (
         ca_rmse < TOL_CA_RMSE and
         sequence_recovery == TOL_SEQ_RECOVERY and

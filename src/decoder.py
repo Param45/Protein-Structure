@@ -1,5 +1,3 @@
-"""Deterministic feature decoder for protein graphs."""
-
 import sys
 import os
 from dataclasses import dataclass, field
@@ -19,17 +17,12 @@ from configs.biochem_tables import (
 
 logger = logging.getLogger(__name__)
 
-# Reverse lookup: vocab_idx → resname
 VOCAB_TO_RESNAME = {v: k for k, v in AA_VOCAB.items()}
 
 
-# ---------------------------------------------------------------------------
 # Data class
-# ---------------------------------------------------------------------------
-
 @dataclass
 class DecodedProtein:
-    """Decoded protein representation from EncodedProtein."""
     pdb_id: str
     residue_sequence: List[str]                                     # 3-letter resnames
     chain_structure: Dict[str, List[int]]                           # chain_id → residue global indices
@@ -45,22 +38,12 @@ class DecodedProtein:
     physicochemical_summary: pd.DataFrame                           # N rows
 
 
-# ---------------------------------------------------------------------------
 # Decoding
-# ---------------------------------------------------------------------------
-
 def decode(encoded: EncodedProtein) -> DecodedProtein:
-    """Decode EncodedProtein back to a full DecodedProtein representation."""
     N = encoded.node_features.shape[0]
 
-    # -------------------------------------------------------------------
-    # Step 1: Recover residue sequence
-    # -------------------------------------------------------------------
     residue_sequence = [m['resname'] for m in encoded.residue_metadata]
 
-    # -------------------------------------------------------------------
-    # Step 2: Recover chain structure
-    # -------------------------------------------------------------------
     chain_structure = {}
     for idx, m in enumerate(encoded.residue_metadata):
         chain_id = m['chain_id']
@@ -68,16 +51,10 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
             chain_structure[chain_id] = []
         chain_structure[chain_id].append(idx)
 
-    # -------------------------------------------------------------------
-    # Step 3: Reconstruct CA coordinates
-    # -------------------------------------------------------------------
     ca_coords_norm = encoded.ca_coords_normalized.astype(np.float64)
     centroid = encoded.centroid.astype(np.float64)
     ca_coords = ca_coords_norm + centroid  # (N, 3)
 
-    # -------------------------------------------------------------------
-    # Step 4: Reconstruct backbone frames
-    # -------------------------------------------------------------------
     backbone_frames = []
     for i in range(N):
         rot_flat = encoded.frame_rotations[i].astype(np.float64)
@@ -88,16 +65,9 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
         else:
             backbone_frames.append(None)
 
-    # -------------------------------------------------------------------
-    # Step 5: Compute pairwise distance matrix
-    # -------------------------------------------------------------------
-    # Efficient vectorized computation
     diff = ca_coords[:, np.newaxis, :] - ca_coords[np.newaxis, :, :]  # (N, N, 3)
     pairwise_distances = np.sqrt(np.sum(diff ** 2, axis=2)).astype(np.float32)
 
-    # -------------------------------------------------------------------
-    # Step 6: Pass through features directly
-    # -------------------------------------------------------------------
     node_features = encoded.node_features.copy()
     edge_index = encoded.edge_index.copy()
     edge_features = encoded.edge_features.copy()
@@ -105,19 +75,14 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
     vocab_indices = encoded.vocab_indices.copy()
     sse_assignment = encoded.residue_to_sse.copy()
 
-    # -------------------------------------------------------------------
-    # Step 7: Build physicochemical summary DataFrame
-    # -------------------------------------------------------------------
     records = []
     for i in range(N):
         resname = residue_sequence[i]
-        # Recover torsion angles from sin/cos in node_features
         phi_sin = float(node_features[i, 6])
         phi_cos = float(node_features[i, 7])
         psi_sin = float(node_features[i, 8])
         psi_cos = float(node_features[i, 9])
 
-        # Recover angles (0, 0 means NaN)
         if abs(phi_sin) < 1e-7 and abs(phi_cos) < 1e-7:
             phi = float('nan')
         else:

@@ -1,13 +1,9 @@
-"""Orchestration script for the SE(3)-Invariant Hierarchical Protein Graph Pipeline."""
-
-
 import sys
 import os
 import argparse
 import logging
 import time
 
-# Ensure project root is in path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from Bio.PDB import PDBParser as BioPDBParser
@@ -22,9 +18,6 @@ from src.visualizer import generate_all_visualizations
 
 
 def main():
-    # -------------------------------------------------------------------
-    # 1. Parse arguments
-    # -------------------------------------------------------------------
     parser = argparse.ArgumentParser(
         description='SE(3)-Invariant Hierarchical Protein Graph Pipeline'
     )
@@ -48,9 +41,6 @@ def main():
     start_time = time.time()
     logger.info("Starting protein pipeline...")
 
-    # -------------------------------------------------------------------
-    # 2. Load PDB -> ProteinRawData
-    # -------------------------------------------------------------------
     pdb_path = args.pdb_path
     if not os.path.exists(pdb_path):
         raise FileNotFoundError(f"PDB file not found: {pdb_path}")
@@ -59,21 +49,14 @@ def main():
     pdb_id = raw.pdb_id
     logger.info(f"Loaded PDB: {pdb_id}")
 
-    # Parse BioPython structure for DSSP attempt
     bio_parser = BioPDBParser(QUIET=True)
     structure = bio_parser.get_structure(pdb_id, pdb_path)
 
-    # -------------------------------------------------------------------
-    # 3. Extract features -> ProteinFeatures
-    # -------------------------------------------------------------------
     logger.info("Extracting features...")
     features = extract_features(raw, pdb_path, structure)
     logger.info(f"  Residues: {features.n_residues}, Chains: {features.n_chains}")
     logger.info(f"  Rg: {features.radius_of_gyration:.2f} A")
 
-    # -------------------------------------------------------------------
-    # 4. Build graph -> ProteinGraph
-    # -------------------------------------------------------------------
     logger.info("Building graph...")
     graph = build_graph(features)
 
@@ -86,44 +69,25 @@ def main():
                 f"hb={edge_counts[2]}, hy={edge_counts[3]}")
     logger.info(f"  SSE nodes: {graph.sse_graph_nodes.shape[0]}")
 
-    # -------------------------------------------------------------------
-    # 5. Encode -> EncodedProtein
-    # -------------------------------------------------------------------
     logger.info("Encoding...")
     encoded = encode(graph)
 
-    # -------------------------------------------------------------------
-    # 6. Save encoded -> path
-    # -------------------------------------------------------------------
     npz_path = save_encoded(encoded, args.output_dir)
     logger.info(f"  Saved to: {npz_path}")
 
-    # -------------------------------------------------------------------
-    # 7. Decode -> DecodedProtein
-    # -------------------------------------------------------------------
     logger.info("Decoding...")
     decoded = decode(encoded)
 
-    # -------------------------------------------------------------------
-    # 8. Validate -> ValidationReport
-    # -------------------------------------------------------------------
     logger.info("Validating encode-decode round-trip...")
     report = validate(features, graph, encoded, decoded)
 
-    # -------------------------------------------------------------------
-    # 9. Print validation report
-    # -------------------------------------------------------------------
     print_validation_report(report)
 
-    # Save validation report to file
     report_path = os.path.join(args.output_dir, f'{pdb_id.lower()}_validation_report.txt')
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write(report.summary)
     logger.info(f"  Saved validation report to: {report_path}")
 
-    # -------------------------------------------------------------------
-    # 10. Generate visualizations (unless --skip_viz)
-    # -------------------------------------------------------------------
     viz_paths = []
     if not args.skip_viz:
         logger.info("Generating visualizations...")
@@ -133,16 +97,10 @@ def main():
     else:
         logger.info("Skipping visualizations (--skip_viz)")
 
-    # -------------------------------------------------------------------
-    # 11. Save physicochemical summary as CSV
-    # -------------------------------------------------------------------
     csv_path = os.path.join(args.output_dir, f'{pdb_id.lower()}_physicochemical_summary.csv')
     decoded.physicochemical_summary.to_csv(csv_path, index=True)
     logger.info(f"  Saved physicochemical summary to: {csv_path}")
 
-    # -------------------------------------------------------------------
-    # 12. Print final summary
-    # -------------------------------------------------------------------
     elapsed = time.time() - start_time
     n_sse = graph.sse_graph_nodes.shape[0]
 

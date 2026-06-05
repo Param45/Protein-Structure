@@ -1,5 +1,3 @@
-"""Canonical encoding schema for protein graphs."""
-
 import sys
 import os
 from dataclasses import dataclass, field
@@ -16,10 +14,7 @@ from src.graph_builder import ProteinGraph
 logger = logging.getLogger(__name__)
 
 
-# ---------------------------------------------------------------------------
 # Data class
-# ---------------------------------------------------------------------------
-
 @dataclass
 class EncodedProtein:
     """Canonical encoded representation of a protein."""
@@ -41,45 +36,30 @@ class EncodedProtein:
     encoding_stats: Dict                    # summary statistics
 
 
-# ---------------------------------------------------------------------------
 # Encoding
-# ---------------------------------------------------------------------------
-
 def encode(graph: ProteinGraph) -> EncodedProtein:
     """Encode a ProteinGraph into the canonical EncodedProtein format."""
     N = graph.n_nodes
 
-    # Node features (already float32 from graph builder)
     node_features = graph.node_features.astype(np.float32)
 
-    # Edge data
     edge_index = graph.edge_index.astype(np.int32)
     edge_features = graph.edge_features.astype(np.float32)
 
-    # Global features
     global_features = graph.global_features.astype(np.float32)
 
-    # Centroid at full precision for exact coordinate recovery
     centroid = graph.centroid.astype(np.float64)
 
-    # Vocabulary indices (raw integers for lossless discrete recovery)
     vocab_indices = np.array(
         [m['vocab_idx'] for m in graph.residue_metadata],
         dtype=np.int32
     )
 
-    # CA coordinates (centroid-normalized) — from node_features columns 16-18
     ca_coords_normalized = node_features[:, 16:19].copy()
 
-    # Frame rotations and translations
     frame_rotations = np.zeros((N, 9), dtype=np.float32)
     frame_translations = np.zeros((N, 3), dtype=np.float32)
 
-    # Reconstruct from node_features: r6d is in columns 19-24
-    # But we need full 9-element rotation, which we can get from the
-    # edge features' R_ij relative to identity, or from the original features.
-    # Actually, we stored r6d (6D) in node_features. For lossless storage,
-    # we need the full 3x3 rotation. We reconstruct from the 6D representation.
     from src.frame_algebra import rotation_from_6d
 
     for i in range(N):
@@ -91,12 +71,10 @@ def encode(graph: ProteinGraph) -> EncodedProtein:
 
     frame_translations = ca_coords_normalized.copy()
 
-    # SSE data
     sse_nodes = graph.sse_graph_nodes.astype(np.float32)
     sse_edge_index = graph.sse_graph_edges[0].astype(np.int32)
     residue_to_sse = graph.residue_to_sse.astype(np.int32)
 
-    # Compute encoding statistics
     E = edge_index.shape[1] if edge_index.ndim == 2 and edge_index.shape[1] > 0 else 0
 
     edge_type_counts = {}
@@ -107,11 +85,8 @@ def encode(graph: ProteinGraph) -> EncodedProtein:
     else:
         for t in range(4):
             edge_type_counts[t] = 0
-
-    # Check if all frames are valid (non-zero)
     has_all_frames = bool(np.all(np.any(frame_rotations != 0, axis=1)))
 
-    # Mean of each node feature column
     mean_node_feature = node_features.mean(axis=0).tolist()
 
     encoding_stats = {
@@ -148,11 +123,6 @@ def encode(graph: ProteinGraph) -> EncodedProtein:
         encoding_stats=encoding_stats,
     )
 
-
-# ---------------------------------------------------------------------------
-# Save / Load
-# ---------------------------------------------------------------------------
-
 def save_encoded(encoded: EncodedProtein, output_dir: str) -> str:
     """Save EncodedProtein to disk as .npz + JSON sidecar."""
     os.makedirs(output_dir, exist_ok=True)
@@ -161,7 +131,6 @@ def save_encoded(encoded: EncodedProtein, output_dir: str) -> str:
     npz_path = os.path.join(output_dir, f"{pdb_id}_encoded.npz")
     json_path = os.path.join(output_dir, f"{pdb_id}_residue_metadata.json")
 
-    # Save arrays to npz
     np.savez_compressed(
         npz_path,
         node_features=encoded.node_features,
@@ -179,8 +148,6 @@ def save_encoded(encoded: EncodedProtein, output_dir: str) -> str:
         schema_version=np.array([encoded.schema_version]),
         pdb_id=np.array([encoded.pdb_id]),
     )
-
-    # Save metadata as JSON sidecar
     sidecar = {
         'pdb_id': encoded.pdb_id,
         'schema_version': encoded.schema_version,

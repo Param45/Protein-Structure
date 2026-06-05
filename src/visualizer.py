@@ -1,4 +1,3 @@
-"""Visualization plots for protein features and contact graphs."""
 
 import sys
 import os
@@ -7,7 +6,7 @@ import logging
 import math
 import numpy as np
 import matplotlib
-matplotlib.use('Agg')  # Non-interactive backend
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from mpl_toolkits.mplot3d import Axes3D
@@ -20,21 +19,13 @@ from src.graph_builder import ProteinGraph
 
 logger = logging.getLogger(__name__)
 
-
-# ---------------------------------------------------------------------------
-# Visualization 1: Pairwise CA Distance Matrix
-# ---------------------------------------------------------------------------
-
 def plot_distance_matrix(graph: ProteinGraph, output_dir: str) -> str:
-    """Plot pairwise CA distance matrix as a heatmap."""
     os.makedirs(output_dir, exist_ok=True)
     N = graph.n_nodes
 
-    # Reconstruct CA coords from node features (centroid-normalized)
     ca_norm = graph.node_features[:, 16:19].astype(np.float64)
     ca_coords = ca_norm + graph.centroid
 
-    # Compute pairwise distance matrix
     diff = ca_coords[:, np.newaxis, :] - ca_coords[np.newaxis, :, :]
     dist_matrix = np.sqrt(np.sum(diff ** 2, axis=2))
 
@@ -46,7 +37,6 @@ def plot_distance_matrix(graph: ProteinGraph, output_dir: str) -> str:
     ax.set_ylabel('Residue Index')
     ax.set_title(f'Pairwise CA Distance Matrix - {graph.pdb_id}')
 
-    # Add SS annotation along axes
     ss_colors = {'H': 'red', 'E': 'blue', 'C': 'gray'}
     for i in range(N):
         ss_h = float(graph.node_features[i, 12])
@@ -58,7 +48,7 @@ def plot_distance_matrix(graph: ProteinGraph, output_dir: str) -> str:
         else:
             ss = 'C'
         color = ss_colors[ss]
-        # Draw thin bar on top and left edges
+
         ax.plot([i, i], [-0.5, 0], color=color, linewidth=2, clip_on=False)
         ax.plot([-0.5, 0], [i, i], color=color, linewidth=2, clip_on=False)
 
@@ -69,13 +59,7 @@ def plot_distance_matrix(graph: ProteinGraph, output_dir: str) -> str:
     logger.info(f"Saved distance matrix plot to {path}")
     return path
 
-
-# ---------------------------------------------------------------------------
-# Visualization 2: Secondary Structure Distribution
-# ---------------------------------------------------------------------------
-
 def plot_ss_distribution(features: ProteinFeatures, output_dir: str) -> str:
-    """Plot secondary structure distribution as a bar chart."""
     os.makedirs(output_dir, exist_ok=True)
 
     labels = ['Helix (H)', 'Sheet (E)', 'Coil (C)']
@@ -89,7 +73,6 @@ def plot_ss_distribution(features: ProteinFeatures, output_dir: str) -> str:
     fig, ax = plt.subplots(figsize=(8, 5))
     bars = ax.bar(labels, values, color=colors, edgecolor='black', linewidth=0.8)
 
-    # Add value labels on bars
     for bar, val in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
                 f'{val:.1%}', ha='center', va='bottom', fontweight='bold')
@@ -105,37 +88,26 @@ def plot_ss_distribution(features: ProteinFeatures, output_dir: str) -> str:
     logger.info(f"Saved SS distribution plot to {path}")
     return path
 
-
-# ---------------------------------------------------------------------------
-# Visualization 3: Ramachandran Plot
-# ---------------------------------------------------------------------------
-
 def plot_ramachandran(features: ProteinFeatures, output_dir: str) -> str:
-    """Plot Ramachandran (phi vs psi) scatter colored by secondary structure."""
     os.makedirs(output_dir, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(8, 8))
 
-    # Draw reference Ramachandran regions
-    # Alpha helix region
     rect_helix = Rectangle((-80, -60), 40, 40,
                            linewidth=1, edgecolor='red', facecolor='red',
                            alpha=0.1, label='Helix region')
     ax.add_patch(rect_helix)
 
-    # Beta sheet region 1
     rect_beta1 = Rectangle((-160, 100), 100, 80,
                            linewidth=1, edgecolor='blue', facecolor='blue',
                            alpha=0.1, label='Sheet region')
     ax.add_patch(rect_beta1)
 
-    # Beta sheet region 2
     rect_beta2 = Rectangle((-160, -180), 100, 30,
                            linewidth=1, edgecolor='blue', facecolor='blue',
                            alpha=0.1)
     ax.add_patch(rect_beta2)
 
-    # Scatter residues
     ss_colors = {'H': '#E74C3C', 'E': '#3498DB', 'C': '#95A5A6'}
     ss_labels_plotted = set()
 
@@ -168,20 +140,13 @@ def plot_ramachandran(features: ProteinFeatures, output_dir: str) -> str:
     logger.info(f"Saved Ramachandran plot to {path}")
     return path
 
-
-# ---------------------------------------------------------------------------
-# Visualization 4: Contact Graph
-# ---------------------------------------------------------------------------
-
 def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
-    """Plot residue contact graph using NetworkX spring layout."""
     os.makedirs(output_dir, exist_ok=True)
 
     N = graph.n_nodes
     G = nx.Graph()
     G.add_nodes_from(range(N))
 
-    # Edge styling by type
     edge_styles = {
         0: {'color': '#BDC3C7', 'width': 0.5, 'label': 'Sequential'},
         1: {'color': '#3498DB', 'width': 0.8, 'label': 'Spatial'},
@@ -189,7 +154,6 @@ def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
         3: {'color': '#E67E22', 'width': 1.0, 'label': 'Hydrophobic'},
     }
 
-    # For large proteins, only use spatial edges for layout clarity
     large_protein = N > 100
 
     edge_collections = {t: [] for t in range(4)}
@@ -199,21 +163,19 @@ def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
         src = int(graph.edge_index[0, e_idx])
         tgt = int(graph.edge_index[1, e_idx])
         if src >= tgt:
-            continue  # Only draw one direction for undirected display
+            continue
         edge_type = int(round(float(graph.edge_features[e_idx, 0]) * 3.0))
         edge_type = min(max(edge_type, 0), 3)
 
         if large_protein and edge_type == 0:
-            continue  # Skip sequential for large proteins
+            continue
         edge_collections[edge_type].append((src, tgt))
         G.add_edge(src, tgt)
 
     fig, ax = plt.subplots(figsize=(12, 10))
 
-    # Use spring layout
     pos = nx.spring_layout(G, seed=42, k=2.0 / max(np.sqrt(N), 1), iterations=50)
 
-    # Node colors by SS
     node_colors = []
     node_sizes = []
     for i in range(N):
@@ -229,7 +191,6 @@ def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
         density = float(graph.node_features[i, 15])
         node_sizes.append(max(20, 200 * density))
 
-    # Draw edges by type
     legend_handles = []
     for t in range(4):
         if edge_collections[t]:
@@ -245,7 +206,6 @@ def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
                            label=f"{style['label']} ({len(edge_collections[t])})")
             )
 
-    # Draw nodes
     nx.draw_networkx_nodes(
         G, pos, node_color=node_colors, node_size=node_sizes,
         alpha=0.8, ax=ax, edgecolors='black', linewidths=0.3
@@ -262,13 +222,7 @@ def plot_contact_graph(graph: ProteinGraph, output_dir: str) -> str:
     logger.info(f"Saved contact graph plot to {path}")
     return path
 
-
-# ---------------------------------------------------------------------------
-# Visualization 5: 3D Backbone Trace
-# ---------------------------------------------------------------------------
-
 def plot_3d_backbone(features: ProteinFeatures, output_dir: str) -> str:
-    """Plot 3D CA backbone trace colored by secondary structure."""
     os.makedirs(output_dir, exist_ok=True)
 
     fig = plt.figure(figsize=(10, 8))
@@ -276,7 +230,6 @@ def plot_3d_backbone(features: ProteinFeatures, output_dir: str) -> str:
 
     ss_colors_map = {'H': '#E74C3C', 'E': '#3498DB', 'C': '#95A5A6'}
 
-    # Plot each chain
     for chain_id in features.chain_ids:
         start, end = features.chain_boundaries[chain_id]
         chain_residues = features.residues[start:end]
@@ -285,16 +238,13 @@ def plot_3d_backbone(features: ProteinFeatures, output_dir: str) -> str:
         ys = [r.ca_coords[1] for r in chain_residues]
         zs = [r.ca_coords[2] for r in chain_residues]
 
-        # Draw backbone trace line
         ax.plot(xs, ys, zs, color='gray', alpha=0.4, linewidth=0.8)
 
-        # Scatter points colored by SS
         for r in chain_residues:
             color = ss_colors_map.get(r.ss_label, '#95A5A6')
             ax.scatter(r.ca_coords[0], r.ca_coords[1], r.ca_coords[2],
                        c=color, s=15, alpha=0.8, edgecolors='none')
 
-    # Legend
     for label, color in [('Helix', '#E74C3C'), ('Sheet', '#3498DB'), ('Coil', '#95A5A6')]:
         ax.scatter([], [], [], c=color, s=40, label=label)
     ax.legend(loc='upper left')
@@ -311,15 +261,9 @@ def plot_3d_backbone(features: ProteinFeatures, output_dir: str) -> str:
     logger.info(f"Saved 3D backbone plot to {path}")
     return path
 
-
-# ---------------------------------------------------------------------------
-# Generate all visualizations
-# ---------------------------------------------------------------------------
-
 def generate_all_visualizations(
     features: ProteinFeatures, graph: ProteinGraph, output_dir: str
 ) -> List[str]:
-    """Generate all 5 visualization plots."""
     paths = []
     paths.append(plot_distance_matrix(graph, output_dir))
     paths.append(plot_ss_distribution(features, output_dir))

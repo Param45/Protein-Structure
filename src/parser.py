@@ -1,5 +1,3 @@
-"""PDB file parser using BioPython."""
-
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 import os
@@ -10,50 +8,37 @@ from Bio.PDB import PDBParser as BioPDBParser
 logger = logging.getLogger(__name__)
 
 
-# ---------------------------------------------------------------------------
-# Data classes
-# ---------------------------------------------------------------------------
-
 @dataclass
 class AtomRaw:
-    """Raw atom record from PDB file."""
-    name: str          # atom name e.g. 'CA', 'N', 'C', 'O', 'CB'
-    element: str       # element symbol
-    coords: np.ndarray # shape (3,), float64
+    name: str          
+    element: str       
+    coords: np.ndarray 
     occupancy: float
     bfactor: float
 
 
 @dataclass
 class ResidueRaw:
-    """Raw residue record from PDB file."""
-    resname: str                   # 3-letter code
-    resseq: int                    # residue sequence number
-    icode: str                     # insertion code, '' if none
-    atoms: Dict[str, AtomRaw] = field(default_factory=dict)  # atom_name → AtomRaw
+    resname: str              
+    resseq: int               
+    icode: str                
+    atoms: Dict[str, AtomRaw] = field(default_factory=dict)
 
 
 @dataclass
 class ProteinRawData:
-    """Complete raw protein data parsed from a PDB file."""
     pdb_id: str
     chains: Dict[str, List[ResidueRaw]] = field(default_factory=dict)  # chain_id → residues
 
 
-# ---------------------------------------------------------------------------
-# Parsing functions
-# ---------------------------------------------------------------------------
 
 def parse_pdb(pdb_path: str) -> ProteinRawData:
-    """Parse a PDB file and return a ProteinRawData object."""
-    # Derive PDB ID from filename
     basename = os.path.basename(pdb_path)
     pdb_id = os.path.splitext(basename)[0].upper()
 
     parser = BioPDBParser(QUIET=True)
     structure = parser.get_structure(pdb_id, pdb_path)
 
-    # Take only the first model (NMR structures may have multiple)
     model = structure[0]
 
     protein = ProteinRawData(pdb_id=pdb_id, chains={})
@@ -63,7 +48,6 @@ def parse_pdb(pdb_path: str) -> ProteinRawData:
         residues = []
 
         for residue in chain:
-            # Skip HETATM residues: standard amino acids have hetflag ' '
             hetflag = residue.get_id()[0]
             if hetflag != ' ':
                 continue
@@ -80,14 +64,12 @@ def parse_pdb(pdb_path: str) -> ProteinRawData:
             )
 
             for atom in residue:
-                # Handle disordered atoms: keep only altloc ' ' or 'A'
                 altloc = atom.get_altloc()
                 if altloc not in (' ', '', 'A'):
                     continue
 
                 atom_name = atom.get_name().strip()
 
-                # Skip if we already have this atom (keep first encountered)
                 if atom_name in res_raw.atoms:
                     continue
 
@@ -102,7 +84,6 @@ def parse_pdb(pdb_path: str) -> ProteinRawData:
                 )
                 res_raw.atoms[atom_name] = atom_raw
 
-            # Only add residues that have at least one atom
             if res_raw.atoms:
                 residues.append(res_raw)
 
