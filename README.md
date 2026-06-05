@@ -30,6 +30,36 @@ The pipeline consists of 7 stages:
 
 Visualization is provided by `src/visualizer.py` (5 plots).
 
+## Project Structure
+
+```
+Protein Structure/
+|
+|-- data/
+|   |-- 7rfw.pdb                  # Input PDB file
+|
+|-- src/
+|   |-- __init__.py
+|   |-- parser.py                 # PDB file parsing
+|   |-- frame_algebra.py          # SE(3) backbone frame computation
+|   |-- feature_extractor.py      # Multi-level feature extraction
+|   |-- graph_builder.py          # Hierarchical graph construction
+|   |-- encoder.py                # Canonical encoding
+|   |-- decoder.py                # Deterministic decoding
+|   |-- validator.py              # Encode-decode validation
+|   |-- visualizer.py             # 5 visualization functions
+|
+|-- configs/
+|   |-- __init__.py
+|   |-- biochem_tables.py         # Static lookup tables
+|
+|-- outputs/                      # Generated outputs
+|
+|-- main.py                       # Pipeline orchestration
+|-- requirements.txt              # Dependencies
+|-- README.md                     # This file
+```
+
 ## Installation
 
 ```bash
@@ -65,70 +95,6 @@ python main.py --skip_viz                   # Skip visualization generation
 | `{pdb_id}_ramachandran.png` | Ramachandran (phi/psi) scatter plot |
 | `{pdb_id}_contact_graph.png` | Multi-typed residue contact graph |
 | `{pdb_id}_3d_backbone.png` | 3D CA backbone trace |
-
-## Feature Design
-
-### Node Features (25 dimensions per residue)
-
-| Index | Feature | Range | Justification |
-|-------|---------|-------|---------------|
-| 0 | vocab_idx_norm | [0,1] | Residue identity (sequence learning) |
-| 1 | hydrophobicity | [-1,1] | Kyte-Doolittle scale (folding driver) |
-| 2 | charge | {-1,0,1} | Electrostatic interactions |
-| 3 | aromatic | {0,1} | Pi-stacking interactions |
-| 4 | polarity | {0,1} | Solvent interaction tendency |
-| 5 | mol_weight_norm | [0,~1] | Residue size proxy |
-| 6-7 | phi sin/cos | [-1,1] | Backbone geometry (periodic encoding) |
-| 8-9 | psi sin/cos | [-1,1] | Backbone geometry (periodic encoding) |
-| 10-11 | omega sin/cos | [-1,1] | Peptide bond planarity |
-| 12-14 | SS one-hot | {0,1} | Secondary structure identity |
-| 15 | local_density | [0,1] | Local packing environment |
-| 16-18 | CA coords (norm) | unbounded | Centroid-normalized position |
-| 19-24 | 6D rotation | [-1,1] | SE(3)-invariant frame orientation |
-
-### Edge Features (18 dimensions per edge)
-
-| Index | Feature | Notes |
-|-------|---------|-------|
-| 0 | edge_type_norm | Type / 3.0 (sequential, spatial, H-bond, hydrophobic) |
-| 1 | distance_norm | CA-CA distance / 20.0 |
-| 2-4 | direction | Unit vector from node i to j |
-| 5 | seq_gap_norm | \|i-j\| / N |
-| 6-14 | R_ij (9) | Relative rotation matrix (SE(3)-invariant) |
-| 15-17 | t_ij (3) | Relative translation in local frame |
-
-### Global Features (27 dimensions)
-
-| Index | Feature | Notes |
-|-------|---------|-------|
-| 0 | n_residues_norm | N / 1000 |
-| 1 | n_chains_norm | chains / 10 |
-| 2 | Rg_norm | Radius of gyration / 50 |
-| 3-22 | residue_composition | 20 AA type fractions |
-| 23-25 | SS distribution | H, E, C fractions |
-| 26 | chain_count | Raw integer |
-
-## Representation Schema
-
-```
-EncodedProtein:
-  pdb_id: str
-  schema_version: "1.0.0"
-  node_features:      (N, 25)  float32
-  edge_index:         (2, E)   int32
-  edge_features:      (E, 18)  float32
-  global_features:    (27,)    float32
-  centroid:           (3,)     float64
-  vocab_indices:      (N,)     int32
-  ca_coords_normalized: (N, 3) float32
-  frame_rotations:    (N, 9)   float32
-  frame_translations: (N, 3)   float32
-  sse_nodes:          (S, 8)   float32
-  sse_edges:          (2, E_s) int32
-  residue_to_sse:     (N,)     int32
-  residue_metadata:   JSON sidecar
-  encoding_stats:     JSON sidecar
-```
 
 ## Validation
 
@@ -186,33 +152,3 @@ Below is the actual validation report output for a complete pipeline run on `7RF
 - `sklearn.neighbors.BallTree` for approximate neighbor queries
 - Sparse graph construction instead of full distance matrix
 - Batch processing with `concurrent.futures` for multiple PDB files
-
-## Project Structure
-
-```
-Protein Structure/
-|
-|-- data/
-|   |-- 7rfw.pdb                  # Input PDB file
-|
-|-- src/
-|   |-- __init__.py
-|   |-- parser.py                 # PDB file parsing
-|   |-- frame_algebra.py          # SE(3) backbone frame computation
-|   |-- feature_extractor.py      # Multi-level feature extraction
-|   |-- graph_builder.py          # Hierarchical graph construction
-|   |-- encoder.py                # Canonical encoding
-|   |-- decoder.py                # Deterministic decoding
-|   |-- validator.py              # Encode-decode validation
-|   |-- visualizer.py             # 5 visualization functions
-|
-|-- configs/
-|   |-- __init__.py
-|   |-- biochem_tables.py         # Static lookup tables
-|
-|-- outputs/                      # Generated outputs
-|
-|-- main.py                       # Pipeline orchestration
-|-- requirements.txt              # Dependencies
-|-- README.md                     # This file
-```
