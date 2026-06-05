@@ -1,4 +1,4 @@
-# Protein Structure Feature Engineering Pipeline
+# Feature Engineering for Structure-Based Generative Learning
 
 ## Overview
 
