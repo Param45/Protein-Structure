@@ -40,7 +40,7 @@ class DecodedProtein:
 
 # Decoding
 def decode(encoded: EncodedProtein) -> DecodedProtein:
-    N = encoded.node_features.shape[0]
+    N = encoded.ca_coords_normalized.shape[0]
 
     residue_sequence = [m['resname'] for m in encoded.residue_metadata]
 
@@ -55,9 +55,17 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
     centroid = encoded.centroid.astype(np.float64)
     ca_coords = ca_coords_norm + centroid  # (N, 3)
 
+    from src.frame_algebra import rotation_from_6d
+    frame_rotations = np.zeros((N, 9), dtype=np.float32)
+    for i in range(N):
+        r6d = encoded.r6d_features[i].astype(np.float64)
+        if np.any(r6d != 0):
+            R = rotation_from_6d(r6d)
+            frame_rotations[i] = R.flatten().astype(np.float32)
+
     backbone_frames = []
     for i in range(N):
-        rot_flat = encoded.frame_rotations[i].astype(np.float64)
+        rot_flat = frame_rotations[i].astype(np.float64)
         if np.any(rot_flat != 0):
             R = rot_flat.reshape(3, 3)
             t = ca_coords[i].copy()
@@ -65,15 +73,45 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
         else:
             backbone_frames.append(None)
 
-    diff = ca_coords[:, np.newaxis, :] - ca_coords[np.newaxis, :, :]  # (N, N, 3)
-    pairwise_distances = np.sqrt(np.sum(diff ** 2, axis=2)).astype(np.float32)
+    node_features = np.zeros((N, 25), dtype=np.float32)
+    node_features[:, 0] = encoded.vocab_indices.astype(np.float32) / 20.0
+    node_features[:, 1:6] = encoded.physicochemical_features.astype(np.float32)
+    node_features[:, 6:12] = encoded.torsion_features.astype(np.float32)
+    
+    ss_onehot = np.zeros((N, 3), dtype=np.float32)
+    ss_onehot[np.arange(N), encoded.ss_labels] = 1.0
+    node_features[:, 12:15] = ss_onehot
+    
+    node_features[:, 15] = encoded.local_density.astype(np.float32)
+    node_features[:, 16:19] = encoded.ca_coords_normalized
+    node_features[:, 19:25] = encoded.r6d_features
 
-    node_features = encoded.node_features.copy()
-    edge_index = encoded.edge_index.copy()
-    edge_features = encoded.edge_features.copy()
+    E = encoded.edge_index.shape[1] if encoded.edge_index.ndim == 2 else 0
+    edge_index = encoded.edge_index.astype(np.int32)
+    edge_features = np.zeros((E, 18), dtype=np.float32)
+    
+    if E > 0:
+        src = edge_index[0]
+        dst = edge_index[1]
+        
+        diff = encoded.ca_coords_normalized[dst] - encoded.ca_coords_normalized[src]
+        distances = np.linalg.norm(diff, axis=1)
+        
+        direction = np.zeros((E, 3), dtype=np.float32)
+        non_zero = distances > 1e-8
+        direction[non_zero] = diff[non_zero] / distances[non_zero][:, np.newaxis]
+        
+        edge_features[:, 0] = encoded.edge_types.astype(np.float32) / 3.0
+        edge_features[:, 1] = distances / 20.0
+        edge_features[:, 2:5] = direction
+        edge_features[:, 5:18] = encoded.edge_features_compact.astype(np.float32)
+
+    diff_matrix = ca_coords[:, np.newaxis, :] - ca_coords[np.newaxis, :, :]  # (N, N, 3)
+    pairwise_distances = np.sqrt(np.sum(diff_matrix ** 2, axis=2)).astype(np.float32)
+
     global_features = encoded.global_features.copy()
-    vocab_indices = encoded.vocab_indices.copy()
-    sse_assignment = encoded.residue_to_sse.copy()
+    vocab_indices = encoded.vocab_indices.astype(np.int32)
+    sse_assignment = encoded.residue_to_sse.astype(np.int32)
 
     records = []
     for i in range(N):
@@ -93,7 +131,6 @@ def decode(encoded: EncodedProtein) -> DecodedProtein:
         else:
             psi = math.degrees(math.atan2(psi_sin, psi_cos))
 
-        # Recover SS label from one-hot
         ss_h = float(node_features[i, 12])
         ss_e = float(node_features[i, 13])
         ss_c = float(node_features[i, 14])

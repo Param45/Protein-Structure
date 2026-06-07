@@ -1,7 +1,7 @@
 import sys
 import os
 from dataclasses import dataclass, field
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 from datetime import datetime
 import logging
 import json
@@ -17,78 +17,77 @@ logger = logging.getLogger(__name__)
 # Data class
 @dataclass
 class EncodedProtein:
-    """Canonical encoded representation of a protein."""
     pdb_id: str
-    schema_version: str                     # "1.0.0"
-    node_features: np.ndarray               # (N, 25) float32
-    edge_index: np.ndarray                  # (2, E) int32
-    edge_features: np.ndarray               # (E, 18) float32
-    global_features: np.ndarray             # (27,) float32
-    centroid: np.ndarray                    # (3,) float64 — full precision for coord recovery
-    vocab_indices: np.ndarray               # (N,) int32 — raw integer vocab indices
-    ca_coords_normalized: np.ndarray        # (N, 3) float32 — centroid-subtracted
-    residue_metadata: List[Dict]            # chain_id, resname, resseq per residue
-    frame_rotations: np.ndarray             # (N, 9) float32 — flattened rotation matrices
-    frame_translations: np.ndarray          # (N, 3) float32 — = CA coords normalized
-    sse_nodes: np.ndarray                   # (S, 8) float32
-    sse_edges: np.ndarray                   # (2, E_sse) int32
-    residue_to_sse: np.ndarray              # (N,) int32
-    encoding_stats: Dict                    # summary statistics
+    schema_version: str                   
+    
+    # Compact Node Features
+    vocab_indices: np.ndarray             
+    physicochemical_features: np.ndarray   
+    torsion_features: np.ndarray           
+    ss_labels: np.ndarray                   
+    local_density: np.ndarray               
+    ca_coords_normalized: np.ndarray        
+    r6d_features: np.ndarray                
+    
+    # Compact Edge Features
+    edge_index: np.ndarray                  
+    edge_types: np.ndarray                  
+    edge_features_compact: np.ndarray       
+    
+    # Global and other features
+    global_features: np.ndarray             
+    centroid: np.ndarray                    
+    residue_metadata: List[Dict]            
+    
+    # SSE Graph
+    sse_nodes: np.ndarray                   
+    sse_edges: np.ndarray                   
+    residue_to_sse: np.ndarray              
+    
+    encoding_stats: Dict                   
 
 
 # Encoding
 def encode(graph: ProteinGraph) -> EncodedProtein:
-    """Encode a ProteinGraph into the canonical EncodedProtein format."""
     N = graph.n_nodes
-
     node_features = graph.node_features.astype(np.float32)
-
-    edge_index = graph.edge_index.astype(np.int32)
-    edge_features = graph.edge_features.astype(np.float32)
-
-    global_features = graph.global_features.astype(np.float32)
-
-    centroid = graph.centroid.astype(np.float64)
-
+    
     vocab_indices = np.array(
         [m['vocab_idx'] for m in graph.residue_metadata],
-        dtype=np.int32
+        dtype=np.uint8
     )
-
-    ca_coords_normalized = node_features[:, 16:19].copy()
-
-    frame_rotations = np.zeros((N, 9), dtype=np.float32)
-    frame_translations = np.zeros((N, 3), dtype=np.float32)
-
-    from src.frame_algebra import rotation_from_6d
-
-    for i in range(N):
-        r6d = node_features[i, 19:25].astype(np.float64)
-        if np.any(r6d != 0):
-            R = rotation_from_6d(r6d)
-            frame_rotations[i] = R.flatten().astype(np.float32)
-        # else stays zeros
-
-    frame_translations = ca_coords_normalized.copy()
-
-    sse_nodes = graph.sse_graph_nodes.astype(np.float32)
-    sse_edge_index = graph.sse_graph_edges[0].astype(np.int32)
-    residue_to_sse = graph.residue_to_sse.astype(np.int32)
-
-    E = edge_index.shape[1] if edge_index.ndim == 2 and edge_index.shape[1] > 0 else 0
-
-    edge_type_counts = {}
-    if E > 0:
-        edge_types_raw = (edge_features[:, 0] * 3.0).astype(np.int32)
-        for t in range(4):
-            edge_type_counts[t] = int(np.sum(edge_types_raw == t))
+    physicochemical_features = node_features[:, 1:6].astype(np.float16)
+    torsion_features = node_features[:, 6:12].astype(np.float16)
+    ss_labels = np.argmax(node_features[:, 12:15], axis=1).astype(np.uint8)
+    local_density = node_features[:, 15].astype(np.float16)
+    ca_coords_normalized = node_features[:, 16:19].astype(np.float32)
+    r6d_features = node_features[:, 19:25].astype(np.float32)
+    
+    edge_index = graph.edge_index.astype(np.int16)
+    
+    if graph.edge_features.shape[0] > 0:
+        edge_types = np.round(graph.edge_features[:, 0] * 3.0).astype(np.uint8)
+        edge_features_compact = graph.edge_features[:, 5:18].astype(np.float16)
     else:
-        for t in range(4):
-            edge_type_counts[t] = 0
-    has_all_frames = bool(np.all(np.any(frame_rotations != 0, axis=1)))
-
+        edge_types = np.zeros(0, dtype=np.uint8)
+        edge_features_compact = np.zeros((0, 13), dtype=np.float16)
+        
+    global_features = graph.global_features.astype(np.float32)
+    centroid = graph.centroid.astype(np.float64)
+    
+    sse_nodes = graph.sse_graph_nodes.astype(np.float16)
+    sse_edge_index = graph.sse_graph_edges[0].astype(np.int16)
+    residue_to_sse = graph.residue_to_sse.astype(np.int16)
+    
+    E = edge_index.shape[1] if edge_index.ndim == 2 and edge_index.shape[1] > 0 else 0
+    
+    edge_type_counts = {}
+    for t in range(4):
+        edge_type_counts[t] = int(np.sum(edge_types == t)) if E > 0 else 0
+        
+    has_all_frames = bool(np.all(np.any(r6d_features != 0, axis=1)))
     mean_node_feature = node_features.mean(axis=0).tolist()
-
+    
     encoding_stats = {
         'n_residues': int(N),
         'n_edges': int(E),
@@ -98,50 +97,57 @@ def encode(graph: ProteinGraph) -> EncodedProtein:
         'mean_node_feature': mean_node_feature,
         'encoded_at': datetime.utcnow().isoformat() + 'Z',
     }
-
+    
     logger.info(
         f"Encoded {graph.pdb_id}: {N} residues, {E} edges, "
         f"{sse_nodes.shape[0]} SSE nodes"
     )
-
+    
     return EncodedProtein(
         pdb_id=graph.pdb_id,
         schema_version="1.0.0",
-        node_features=node_features,
+        vocab_indices=vocab_indices,
+        physicochemical_features=physicochemical_features,
+        torsion_features=torsion_features,
+        ss_labels=ss_labels,
+        local_density=local_density,
+        ca_coords_normalized=ca_coords_normalized,
+        r6d_features=r6d_features,
         edge_index=edge_index,
-        edge_features=edge_features,
+        edge_types=edge_types,
+        edge_features_compact=edge_features_compact,
         global_features=global_features,
         centroid=centroid,
-        vocab_indices=vocab_indices,
-        ca_coords_normalized=ca_coords_normalized,
         residue_metadata=graph.residue_metadata,
-        frame_rotations=frame_rotations,
-        frame_translations=frame_translations,
         sse_nodes=sse_nodes,
         sse_edges=sse_edge_index,
         residue_to_sse=residue_to_sse,
         encoding_stats=encoding_stats,
     )
 
+
 def save_encoded(encoded: EncodedProtein, output_dir: str) -> str:
     """Save EncodedProtein to disk as .npz + JSON sidecar."""
     os.makedirs(output_dir, exist_ok=True)
-
+    
     pdb_id = encoded.pdb_id.lower()
     npz_path = os.path.join(output_dir, f"{pdb_id}_encoded.npz")
     json_path = os.path.join(output_dir, f"{pdb_id}_residue_metadata.json")
-
+    
     np.savez_compressed(
         npz_path,
-        node_features=encoded.node_features,
+        vocab_indices=encoded.vocab_indices,
+        physicochemical_features=encoded.physicochemical_features,
+        torsion_features=encoded.torsion_features,
+        ss_labels=encoded.ss_labels,
+        local_density=encoded.local_density,
+        ca_coords_normalized=encoded.ca_coords_normalized,
+        r6d_features=encoded.r6d_features,
         edge_index=encoded.edge_index,
-        edge_features=encoded.edge_features,
+        edge_types=encoded.edge_types,
+        edge_features_compact=encoded.edge_features_compact,
         global_features=encoded.global_features,
         centroid=encoded.centroid,
-        vocab_indices=encoded.vocab_indices,
-        ca_coords_normalized=encoded.ca_coords_normalized,
-        frame_rotations=encoded.frame_rotations,
-        frame_translations=encoded.frame_translations,
         sse_nodes=encoded.sse_nodes,
         sse_edges=encoded.sse_edges,
         residue_to_sse=encoded.residue_to_sse,
@@ -156,7 +162,42 @@ def save_encoded(encoded: EncodedProtein, output_dir: str) -> str:
     }
     with open(json_path, 'w') as f:
         json.dump(sidecar, f, indent=2)
-
+        
     logger.info(f"Saved encoded protein to {npz_path} and {json_path}")
     return npz_path
+
+
+def load_encoded(npz_path: str, json_path: Optional[str] = None) -> EncodedProtein:
+    """Load EncodedProtein from disk."""
+    if json_path is None:
+        json_path = npz_path.replace('_encoded.npz', '_residue_metadata.json')
+        
+    data = np.load(npz_path, allow_pickle=True)
+    with open(json_path, 'r') as f:
+        sidecar = json.load(f)
+        
+    pdb_id = str(data['pdb_id'][0]) if 'pdb_id' in data else sidecar['pdb_id']
+    schema_version = str(data['schema_version'][0]) if 'schema_version' in data else sidecar['schema_version']
+    
+    return EncodedProtein(
+        pdb_id=pdb_id,
+        schema_version=schema_version,
+        vocab_indices=data['vocab_indices'],
+        physicochemical_features=data['physicochemical_features'],
+        torsion_features=data['torsion_features'],
+        ss_labels=data['ss_labels'],
+        local_density=data['local_density'],
+        ca_coords_normalized=data['ca_coords_normalized'],
+        r6d_features=data['r6d_features'],
+        edge_index=data['edge_index'],
+        edge_types=data['edge_types'],
+        edge_features_compact=data['edge_features_compact'],
+        global_features=data['global_features'],
+        centroid=data['centroid'],
+        residue_metadata=sidecar['residue_metadata'],
+        sse_nodes=data['sse_nodes'],
+        sse_edges=data['sse_edges'],
+        residue_to_sse=data['residue_to_sse'],
+        encoding_stats=sidecar['encoding_stats'],
+    )
 

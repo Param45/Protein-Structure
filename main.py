@@ -11,7 +11,7 @@ from Bio.PDB import PDBParser as BioPDBParser
 from src.parser import parse_pdb
 from src.feature_extractor import extract_features
 from src.graph_builder import build_graph
-from src.encoder import encode, save_encoded
+from src.encoder import encode, save_encoded, load_encoded
 from src.decoder import decode
 from src.validator import validate, print_validation_report
 from src.visualizer import generate_all_visualizations
@@ -75,13 +75,26 @@ def main():
     npz_path = save_encoded(encoded, args.output_dir)
     logger.info(f"  Saved to: {npz_path}")
 
-    logger.info("Decoding...")
+    logger.info("Decoding (from memory)...")
     decoded = decode(encoded)
 
-    logger.info("Validating encode-decode round-trip...")
+    logger.info("Validating memory encode-decode round-trip...")
     report = validate(features, graph, encoded, decoded)
 
-    print_validation_report(report)
+    logger.info("Loading saved encoding from disk...")
+    loaded_encoded = load_encoded(npz_path)
+    
+    logger.info("Decoding disk-loaded representation...")
+    loaded_decoded = decode(loaded_encoded)
+    
+    logger.info("Validating disk-loaded encode-decode round-trip...")
+    loaded_report = validate(features, graph, loaded_encoded, loaded_decoded)
+    
+    # Ensure both pass
+    report.all_passed = report.all_passed and loaded_report.all_passed
+    report.summary += f"\n\n========================================\nDisk-loaded Validation:\n========================================\n{loaded_report.summary}"
+
+    print_validation_report(loaded_report)
 
     report_path = os.path.join(args.output_dir, f'{pdb_id.lower()}_validation_report.txt')
     with open(report_path, 'w', encoding='utf-8') as f:
